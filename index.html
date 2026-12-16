@@ -1,0 +1,2416 @@
+<!DOCTYPE html>
+
+<!-- Indica que el documento utiliza HTML5 -->
+
+<html lang="es">
+
+<!-- Define que el idioma de la página es español -->
+
+<head>
+
+    <!-- ==========================================
+         01. CONFIGURACIÓN GENERAL DE LA PÁGINA
+    =========================================== -->
+
+    <!-- Permite utilizar tildes, letras ñ y caracteres especiales -->
+    <meta charset="UTF-8">
+
+    <!-- Permite adaptar la página a celulares y computadores -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Descripción que pueden utilizar los buscadores como Google -->
+    <meta name="description" content="Academia de Kickboxing y formación marcial.">
+
+    <!-- Nombre que aparece en la pestaña del navegador -->
+    <title>Kickboxing | Academia Marcial</title>
+
+    <!-- Aquí comienza el CSS, encargado del diseño visual -->
+    <style>
+
+        /* ==========================================
+           02. COLORES GENERALES DE LA PÁGINA
+        =========================================== */
+
+        /* Estas variables permiten cambiar los colores
+           de toda la página desde un solo lugar */
+
+        :root {
+            --fondo: #090909;    /* Fondo negro general */
+            --panel: #151515;    /* Fondo de las tarjetas */
+            --dorado: #d4af37;   /* Color principal de la academia */
+            --blanco: #f5f5f5;   /* Color de textos principales */
+            --gris: #aaaaaa;     /* Color de textos secundarios */
+            --borde: #292929;    /* Color de bordes y separadores */
+        }
+
+        /* El asterisco selecciona todos los elementos de la página */
+
+        * {
+            margin: 0;              /* Elimina márgenes predeterminados */
+            padding: 0;             /* Elimina espacios internos predeterminados */
+            box-sizing: border-box; /* Incluye bordes y espacios en el tamaño */
+        }
+
+        html {
+            scroll-behavior: smooth;   /* Desplazamiento suave entre secciones */
+            scroll-padding-top: 100px; /* Evita que el menú tape los títulos */
+        }
+
+        body {
+            background: var(--fondo);             /* Color de fondo */
+            color: var(--blanco);                  /* Color del texto */
+            font-family: Arial, Helvetica, sans-serif; /* Tipo de letra */
+            line-height: 1.7;                      /* Separación entre líneas */
+        }
+
+        /* Configuración general de los enlaces */
+
+        a {
+            color: inherit;        /* Hereda el color del elemento padre */
+            text-decoration: none; /* Elimina el subrayado */
+        }
+
+        button {
+            font-family: inherit; /* Utiliza la misma letra de la página */
+            cursor: pointer;      /* Muestra una mano al pasar el mouse */
+        }
+
+        /* ==========================================
+           03. ENCABEZADO Y MENÚ DE NAVEGACIÓN
+        =========================================== */
+
+        header {
+            position: sticky;            /* Mantiene el menú visible al bajar */
+            top: 0;                      /* Lo posiciona arriba */
+            z-index: 1000;               /* Lo coloca sobre otros elementos */
+            background: rgba(9,9,9,.96); /* Fondo negro semitransparente */
+            border-bottom: 1px solid var(--borde); /* Línea inferior */
+            backdrop-filter: blur(15px); /* Desenfoca el fondo del menú */
+        }
+
+        .navbar {
+            max-width: 1300px;             /* Ancho máximo del menú */
+            margin: auto;                  /* Centra el menú */
+            padding: 15px 5%;              /* Espacio interior */
+            display: flex;                 /* Organiza elementos horizontalmente */
+            align-items: center;           /* Centra verticalmente */
+            justify-content: space-between; /* Separa logos y navegación */
+            gap: 20px;                     /* Espacio entre elementos */
+        }
+
+        /* Contenedor de los logos y nombre de la academia */
+
+        .marca {
+            display: flex;       /* Coloca los elementos uno al lado del otro */
+            align-items: center; /* Alineación vertical */
+            gap: 12px;           /* Separación entre logos */
+        }
+
+        /* PERSONALIZABLE: tamaño de los logos */
+
+        .marca img {
+            width: 55px;        /* Ancho de cada logo */
+            height: 55px;       /* Alto de cada logo */
+            object-fit: contain; /* Evita deformar los logos */
+        }
+
+        /* Nombre de la academia en el encabezado */
+
+        .marca-texto {
+            font-size: 17px;     /* Tamaño de letra */
+            font-weight: 900;    /* Grosor de letra */
+            letter-spacing: 2px; /* Separación entre letras */
+            line-height: 1.3;    /* Altura entre líneas */
+        }
+
+        /* Subtítulo pequeño debajo del nombre */
+
+        .marca-texto small {
+            display: block;          /* Ocupa una línea independiente */
+            color: var(--dorado);    /* Texto dorado */
+            font-size: 10px;         /* Tamaño pequeño */
+            letter-spacing: 3px;     /* Separación entre letras */
+        }
+
+        /* Menú principal */
+
+        nav {
+            display: flex;       /* Menú horizontal */
+            gap: 25px;           /* Separación entre opciones */
+            align-items: center; /* Alineación vertical */
+        }
+
+        nav a {
+            font-size: 13px;   /* Tamaño de los enlaces */
+            font-weight: bold; /* Letra en negrita */
+            transition: .3s;   /* Suaviza los cambios visuales */
+        }
+
+        /* Hover significa pasar el mouse sobre un elemento */
+
+        nav a:hover {
+            color: var(--dorado); /* Cambia el enlace a dorado */
+        }
+
+        /* Botón que permite abrir el menú en celulares */
+
+        .menu-btn {
+            display: none;           /* Oculto en computadores */
+            background: transparent; /* Sin fondo */
+            color: white;            /* Icono blanco */
+            border: 0;               /* Sin borde */
+            font-size: 28px;         /* Tamaño del icono */
+        }
+
+        /* ==========================================
+           04. PORTADA PRINCIPAL DE LA PÁGINA
+        =========================================== */
+
+        .hero {
+            min-height: 88vh;     /* Ocupa el 88% de la altura de la pantalla */
+            display: flex;       /* Activa distribución flexible */
+            align-items: center; /* Centra el contenido verticalmente */
+            padding: 90px 8%;    /* Espacio interior */
+            position: relative;  /* Permite posicionar elementos internos */
+
+            /* PERSONALIZABLE: imagen de fondo de la portada.
+               El degradado oscuro permite leer mejor el texto. */
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0,0,0,.97),
+                    rgba(0,0,0,.65),
+                    rgba(0,0,0,.35)
+                ),
+                url("imagenes/portada.jpg") center/cover;
+
+            /* Color de respaldo si no existe la fotografía */
+
+            background-color: #151515;
+
+            /* Línea que separa la portada de la siguiente sección */
+
+            border-bottom: 1px solid var(--borde);
+        }
+
+        /* Contenedor de los textos principales */
+
+        .hero-contenido {
+            max-width: 850px;    /* Limita el ancho del contenido */
+            animation: entrada 1s ease; /* Animación al cargar */
+        }
+
+        /* Texto pequeño dorado que aparece sobre los títulos */
+
+        .etiqueta {
+            display: inline-block;    /* Permite aplicar espacios */
+            color: var(--dorado);     /* Color dorado */
+            font-size: 12px;          /* Tamaño del texto */
+            letter-spacing: 5px;      /* Separación entre letras */
+            font-weight: bold;        /* Negrita */
+            margin-bottom: 18px;      /* Espacio inferior */
+            text-transform: uppercase; /* Convierte a mayúsculas */
+        }
+
+        /* Título principal de la portada */
+
+        .hero h1 {
+            font-size: clamp(35px, 6vw, 85px); /* Tamaño adaptable */
+            font-weight: 900;        /* Letra gruesa */
+            letter-spacing: -4px;   /* Reduce separación entre letras */
+            line-height: .95;       /* Reduce separación entre líneas */
+            text-transform: uppercase; /* Mayúsculas */
+        }
+
+        /* Cambia a dorado una parte específica del título */
+
+        .hero h1 span {
+            color: var(--dorado);
+        }
+
+        /* Descripción de la portada */
+
+        .hero p {
+            color: #cccccc;    /* Texto gris claro */
+            font-size: 18px;   /* Tamaño de letra */
+            max-width: 590px;  /* Ancho máximo */
+            margin: 30px 0;    /* Espacio superior e inferior */
+        }
+
+        /* ==========================================
+           05. DISEÑO DE LOS BOTONES
+        =========================================== */
+
+        .botones {
+            display: flex;  /* Coloca los botones horizontalmente */
+            flex-wrap: wrap; /* Permite bajar botones si falta espacio */
+            gap: 15px;      /* Separación entre botones */
+        }
+
+        .btn {
+            display: inline-block;         /* Permite aplicar dimensiones */
+            padding: 15px 28px;            /* Espacio interior */
+            border: 1px solid var(--dorado); /* Borde dorado */
+            background: var(--dorado);     /* Fondo dorado */
+            color: #080808;                /* Texto negro */
+            font-weight: bold;             /* Negrita */
+            font-size: 13px;               /* Tamaño de letra */
+            text-transform: uppercase;    /* Mayúsculas */
+            letter-spacing: 1px;           /* Separación entre letras */
+            transition: .3s;               /* Animación suave */
+        }
+
+        /* Efecto al pasar el mouse sobre un botón */
+
+        .btn:hover {
+            background: #f0d475;         /* Dorado más claro */
+            transform: translateY(-3px); /* Eleva el botón */
+        }
+
+        /* Botón secundario transparente */
+
+        .btn-secundario {
+            background: transparent; /* Elimina el fondo */
+            color: var(--blanco);    /* Texto blanco */
+            border-color: #777;      /* Borde gris */
+        }
+
+        .btn-secundario:hover {
+            color: #000;                /* Texto negro al pasar el mouse */
+            border-color: var(--dorado); /* Borde dorado */
+        }
+
+        /* ==========================================
+           06. FRANJA INFORMATIVA BAJO LA PORTADA
+        =========================================== */
+
+        .franja {
+            display: grid;                      /* Distribución en cuadrícula */
+            grid-template-columns: repeat(4, 1fr); /* Cuatro columnas iguales */
+            border-bottom: 1px solid var(--borde);
+            background: #101010;                /* Fondo oscuro */
+        }
+
+        .franja-item {
+            padding: 30px 15px;  /* Espacio interior */
+            text-align: center;  /* Centra el texto */
+            border-right: 1px solid var(--borde); /* Separador vertical */
+        }
+
+        .franja-item strong {
+            color: var(--dorado); /* Número destacado en dorado */
+            font-size: 27px;     /* Tamaño del número */
+            display: block;      /* Ocupa una línea completa */
+        }
+
+        .franja-item span {
+            font-size: 11px;           /* Tamaño de descripción */
+            letter-spacing: 2px;       /* Separación de letras */
+            color: var(--gris);        /* Texto gris */
+            text-transform: uppercase; /* Mayúsculas */
+        }
+
+        /* ==========================================
+           07. CONFIGURACIÓN GENERAL DE SECCIONES
+        =========================================== */
+
+        section {
+            padding: 90px 7%; /* Espacio alrededor de cada sección */
+        }
+
+        .contenedor {
+            max-width: 1200px; /* Limita el ancho del contenido */
+            margin: auto;     /* Centra horizontalmente */
+        }
+
+        .titulo-seccion {
+            margin-bottom: 40px; /* Espacio debajo de los títulos */
+        }
+
+        .titulo-seccion h2 {
+            font-size: clamp(32px, 5vw, 50px); /* Tamaño adaptable */
+            text-transform: uppercase; /* Mayúsculas */
+            line-height: 1.15;          /* Separación entre líneas */
+        }
+
+        .titulo-seccion h2 span {
+            color: var(--dorado); /* Destaca palabras en dorado */
+        }
+
+        .titulo-seccion p {
+            color: var(--gris); /* Texto secundario */
+            max-width: 700px;  /* Ancho máximo */
+            margin-top: 15px;  /* Espacio superior */
+        }
+
+        /* Línea decorativa dorada debajo de los títulos */
+
+        .linea {
+            width: 65px;             /* Ancho de la línea */
+            height: 3px;             /* Grosor */
+            background: var(--dorado); /* Color */
+            margin: 20px 0;          /* Separación vertical */
+        }
+
+        /* ==========================================
+           08. SECCIÓN NOSOTROS
+        =========================================== */
+
+        .nosotros-grid {
+            display: grid;                 /* Activa cuadrícula */
+            grid-template-columns: 1fr 1fr; /* Dos columnas iguales */
+            gap: 50px;                     /* Espacio entre columnas */
+            align-items: center;           /* Centra verticalmente */
+        }
+
+        /* PERSONALIZABLE: fotografía de la academia */
+
+        .nosotros-foto {
+            min-height: 400px; /* Altura mínima de la fotografía */
+
+            background:
+                linear-gradient(0deg, #0008, #0002),
+                url("imagenes/academia.jpg") center/cover;
+
+            background-color: #191919; /* Fondo si falta la imagen */
+            border: 1px solid var(--borde); /* Borde */
+            position: relative; /* Permite colocar texto sobre la foto */
+        }
+
+        /* Texto situado sobre la fotografía */
+
+        .foto-texto {
+            position: absolute;   /* Posicionamiento dentro de la foto */
+            bottom: 25px;         /* Distancia desde abajo */
+            left: 25px;           /* Distancia desde la izquierda */
+            color: var(--dorado); /* Color dorado */
+            font-size: 22px;      /* Tamaño */
+            font-weight: bold;    /* Negrita */
+            letter-spacing: 2px;  /* Separación entre letras */
+        }
+
+        .nosotros-texto p {
+            color: #bbbbbb;      /* Color de los párrafos */
+            margin-bottom: 20px; /* Espacio entre párrafos */
+        }
+
+        /* ==========================================
+           09. DISCIPLINAS Y TARJETAS DE ENTRENAMIENTO
+        =========================================== */
+
+        .disciplinas {
+            background: #101010; /* Fondo de esta sección */
+        }
+
+        .grid-tarjetas {
+            display: grid;                        /* Cuadrícula */
+            grid-template-columns: repeat(3, 1fr); /* Tres columnas */
+            gap: 20px;                            /* Separación */
+        }
+
+        .tarjeta {
+            background: var(--panel);          /* Fondo de tarjeta */
+            border: 1px solid var(--borde);    /* Borde */
+            padding: 30px;                     /* Espacio interior */
+            transition: .3s;                   /* Animación suave */
+        }
+
+        .tarjeta:hover {
+            border-color: var(--dorado); /* Borde dorado al pasar el mouse */
+            transform: translateY(-5px); /* Eleva la tarjeta */
+        }
+
+        .numero {
+            color: var(--dorado); /* Número dorado */
+            font-size: 35px;     /* Tamaño del número */
+            font-weight: 900;    /* Letra gruesa */
+            margin-bottom: 15px; /* Espacio inferior */
+        }
+
+        .tarjeta h3 {
+            font-size: 21px;     /* Tamaño del título */
+            margin-bottom: 12px; /* Separación de la descripción */
+        }
+
+        .tarjeta p {
+            color: var(--gris); /* Texto gris */
+            font-size: 14px;   /* Tamaño de descripción */
+        }
+
+        /* ==========================================
+           10. PROGRAMA DE FORMACIÓN Y CINTURONES
+        =========================================== */
+
+        .grados-grid {
+            display: grid;                        /* Cuadrícula */
+            grid-template-columns: repeat(4, 1fr); /* Cuatro cinturones por fila */
+            gap: 20px;                            /* Separación */
+        }
+
+        .grado {
+            background: var(--panel);       /* Fondo de cada grado */
+            border: 1px solid var(--borde); /* Borde */
+            padding: 25px;                  /* Espacio interior */
+            transition: .3s;                /* Animación */
+        }
+
+        .grado:hover {
+            border-color: var(--dorado); /* Destaca el borde */
+            transform: translateY(-4px); /* Eleva la tarjeta */
+        }
+
+        /* Dibujo del cinturón creado únicamente con CSS */
+
+        .cinturon {
+            width: 100%;              /* Ocupa todo el ancho disponible */
+            height: 24px;             /* Grosor del cinturón */
+            background: var(--color); /* Utiliza el color de cada grado */
+            border: 1px solid #ffffff25; /* Borde semitransparente */
+            margin-bottom: 20px;      /* Espacio inferior */
+            position: relative;       /* Permite dibujar el nudo */
+
+            /* Sombras internas que simulan el relieve de la tela */
+
+            box-shadow:
+                inset 0 3px 5px #ffffff25,
+                inset 0 -4px 5px #0004;
+        }
+
+        /* El pseudoelemento after crea el nudo del cinturón */
+
+        .cinturon::after {
+            content: "";               /* Crea un elemento decorativo */
+            position: absolute;        /* Lo coloca sobre el cinturón */
+            width: 22px;               /* Ancho del nudo */
+            height: 100%;              /* Altura del nudo */
+            background: var(--color);  /* Mismo color del cinturón */
+            border-left: 2px solid #0003;
+            border-right: 2px solid #0003;
+            left: 48%;                 /* Posición horizontal */
+            transform: rotate(-10deg); /* Inclina ligeramente el nudo */
+        }
+
+        .grado small {
+            color: var(--dorado); /* Color del número de nivel */
+            font-size: 10px;     /* Tamaño pequeño */
+            letter-spacing: 2px; /* Separación entre letras */
+        }
+
+        .grado h3 {
+            margin: 7px 0;  /* Espacio superior e inferior */
+            font-size: 18px; /* Tamaño del nombre del cinturón */
+        }
+
+        .grado p {
+            color: var(--gris); /* Color de la descripción */
+            font-size: 13px;   /* Tamaño de la descripción */
+        }
+
+        /* Nota aclaratoria debajo del programa */
+
+        .nota {
+            margin-top: 25px;   /* Espacio superior */
+            color: var(--gris); /* Color gris */
+            font-size: 12px;    /* Texto pequeño */
+            border-left: 2px solid var(--dorado); /* Línea decorativa */
+            padding-left: 15px; /* Espacio entre línea y texto */
+        }
+
+        /* ==========================================
+           11. VALORES MARCIALES
+        =========================================== */
+
+        .valores {
+            background: #101010; /* Fondo de la sección */
+        }
+
+        .valores-grid {
+            display: grid;                        /* Cuadrícula */
+            grid-template-columns: repeat(3, 1fr); /* Tres columnas */
+            gap: 20px;                            /* Separación */
+        }
+
+        .valor {
+            padding: 25px;                       /* Espacio interior */
+            border-left: 3px solid var(--dorado); /* Línea dorada izquierda */
+            background: #171717;                 /* Fondo de la tarjeta */
+        }
+
+        .valor h3 {
+            margin-bottom: 10px;        /* Espacio inferior */
+            text-transform: uppercase; /* Título en mayúsculas */
+            letter-spacing: 1px;       /* Separación entre letras */
+        }
+
+        .valor p {
+            color: var(--gris); /* Color de descripción */
+            font-size: 14px;   /* Tamaño de letra */
+        }
+
+        /* ==========================================
+           12. FRASE MARCIAL DESTACADA
+        =========================================== */
+
+        .frase {
+            text-align: center; /* Centra la frase */
+            padding: 80px 10%;  /* Espacio interior */
+            border-top: 1px solid var(--borde);
+            border-bottom: 1px solid var(--borde);
+
+            /* Degradado circular oscuro con tono dorado */
+
+            background: radial-gradient(
+                ellipse at center,
+                #252013,
+                #090909 75%
+            );
+        }
+
+        .frase blockquote {
+            max-width: 900px; /* Ancho máximo */
+            margin: auto;     /* Centra el bloque */
+            font-size: clamp(25px, 4vw, 45px); /* Tamaño adaptable */
+            font-weight: bold; /* Negrita */
+            line-height: 1.4;  /* Separación entre líneas */
+        }
+
+        .frase span {
+            color: var(--dorado); /* Destaca parte de la frase */
+        }
+
+        /* ==========================================
+           13. MAESTRO Y EQUIPO MARCIAL
+        =========================================== */
+
+        .equipo-grid {
+            display: grid;                        /* Cuadrícula */
+            grid-template-columns: repeat(3, 1fr); /* Tres columnas */
+            gap: 25px;                            /* Separación */
+        }
+
+        .instructor {
+            background: var(--panel);       /* Fondo de tarjeta */
+            border: 1px solid var(--borde); /* Borde */
+            overflow: hidden;              /* Evita contenido fuera del borde */
+        }
+
+        /* PERSONALIZABLE: tamaño de fotografías del equipo */
+
+        .instructor img {
+            width: 100%;          /* Ancho completo */
+            height: 330px;        /* Altura de fotografía */
+            object-fit: cover;    /* Rellena sin deformar */
+            object-position: top; /* Prioriza la parte superior de la foto */
+            display: block;       /* Elimina espacios inferiores */
+            background: #202020;  /* Fondo de respaldo */
+        }
+
+        .instructor-info {
+            padding: 25px; /* Espacio alrededor de los datos */
+        }
+
+        .instructor-info small {
+            color: var(--dorado); /* Color del cargo */
+            font-weight: bold;   /* Negrita */
+            letter-spacing: 2px;  /* Separación entre letras */
+            font-size: 11px;     /* Tamaño */
+        }
+
+        .instructor-info h3 {
+            margin: 7px 0; /* Espacio alrededor del nombre */
+        }
+
+        .instructor-info p {
+            color: var(--gris); /* Color de la descripción */
+            font-size: 14px;   /* Tamaño */
+        }
+
+        /* ==========================================
+           14. TABLA DE HORARIOS
+        =========================================== */
+
+        .horarios {
+            background: #101010; /* Fondo de la sección */
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto; /* Permite desplazar la tabla en celulares */
+        }
+
+        table {
+            width: 100%;              /* Ocupa todo el ancho */
+            border-collapse: collapse; /* Une los bordes de las celdas */
+            min-width: 500px;         /* Ancho mínimo de la tabla */
+        }
+
+        /* th corresponde a encabezados y td a celdas de datos */
+
+        th, td {
+            padding: 20px;   /* Espacio interior de cada celda */
+            text-align: left; /* Alinea el texto a la izquierda */
+            border-bottom: 1px solid var(--borde);
+        }
+
+        th {
+            background: var(--dorado); /* Encabezado dorado */
+            color: black;              /* Texto negro */
+            text-transform: uppercase; /* Mayúsculas */
+            font-size: 13px;           /* Tamaño */
+        }
+
+        td {
+            background: var(--panel); /* Fondo de las celdas */
+            font-size: 14px;         /* Tamaño de texto */
+        }
+
+        /* ==========================================
+           15. SECCIÓN DE CONTACTO
+        =========================================== */
+
+        .contacto {
+            text-align: center; /* Centra todo el contenido */
+
+            /* Fondo con degradado dorado oscuro */
+
+            background: radial-gradient(
+                ellipse at bottom,
+                #292111,
+                #090909 75%
+            );
+        }
+
+        .contacto h2 {
+            font-size: clamp(35px, 6vw, 65px); /* Tamaño adaptable */
+            text-transform: uppercase; /* Mayúsculas */
+            line-height: 1.1;          /* Altura entre líneas */
+        }
+
+        .contacto h2 span {
+            color: var(--dorado); /* Palabras destacadas */
+        }
+
+        .contacto p {
+            color: var(--gris); /* Color de descripción */
+            margin: 25px auto; /* Espacio vertical y centrado */
+            max-width: 600px;  /* Ancho máximo */
+        }
+
+        /* ==========================================
+           16. PIE DE PÁGINA
+        =========================================== */
+
+        footer {
+            background: #050505; /* Fondo negro */
+            border-top: 1px solid var(--borde); /* Línea superior */
+            padding: 35px 7%;   /* Espacio interior */
+            text-align: center; /* Centra el contenido */
+            color: var(--gris); /* Color del texto */
+            font-size: 12px;    /* Tamaño */
+        }
+
+        footer strong {
+            color: var(--dorado); /* Nombre destacado */
+            letter-spacing: 2px; /* Separación entre letras */
+        }
+
+        /* ==========================================
+           17. BOTÓN FLOTANTE DE WHATSAPP
+        =========================================== */
+
+        .whatsapp {
+            position: fixed;     /* Permanece visible al desplazarse */
+            bottom: 25px;        /* Distancia desde abajo */
+            right: 25px;         /* Distancia desde la derecha */
+            background: #25d366; /* Verde de WhatsApp */
+            color: #071b0e;      /* Texto oscuro */
+            border-radius: 50px; /* Bordes redondeados */
+            padding: 14px 22px;  /* Tamaño interior */
+            font-size: 13px;     /* Tamaño del texto */
+            font-weight: bold;   /* Negrita */
+            box-shadow: 0 5px 25px #0007; /* Sombra */
+            z-index: 900;        /* Lo mantiene sobre el contenido */
+        }
+
+        /* ==========================================
+           18. ANIMACIONES DE LA PÁGINA
+        =========================================== */
+
+        /* Define la animación de entrada de la portada */
+
+        @keyframes entrada {
+
+            /* Estado inicial */
+
+            from {
+                opacity: 0;                  /* Invisible */
+                transform: translateY(25px); /* Desplazado hacia abajo */
+            }
+
+            /* Estado final */
+
+            to {
+                opacity: 1;                 /* Completamente visible */
+                transform: translateY(0);  /* Posición original */
+            }
+        }
+
+        /* Estado inicial de los elementos animados */
+
+        .revelar {
+            opacity: 0;                  /* Oculta temporalmente */
+            transform: translateY(25px); /* Desplaza hacia abajo */
+            transition: opacity .7s, transform .7s; /* Duración */
+        }
+
+        /* Estado cuando el elemento aparece en pantalla */
+
+        .revelar.visible {
+            opacity: 1;                /* Muestra el elemento */
+            transform: translateY(0); /* Recupera su posición */
+        }
+
+        /* ==========================================
+           19. ADAPTACIÓN A TABLETS Y CELULARES
+        =========================================== */
+
+        /* Estas instrucciones se activan cuando
+           la pantalla tiene 950 píxeles o menos */
+
+        @media (max-width: 950px) {
+
+            .menu-btn {
+                display: block; /* Muestra el botón de menú */
+            }
+
+            nav {
+                display: none;          /* Oculta inicialmente el menú */
+                position: absolute;    /* Lo coloca bajo el encabezado */
+                top: 100%;             /* Debajo del encabezado */
+                left: 0;               /* Alineado a la izquierda */
+                width: 100%;           /* Ancho completo */
+                background: #101010;   /* Fondo oscuro */
+                padding: 25px;         /* Espacio interior */
+                flex-direction: column; /* Opciones en vertical */
+                align-items: flex-start; /* Alineación izquierda */
+                border-bottom: 1px solid var(--borde);
+            }
+
+            nav.activo {
+                display: flex; /* Muestra el menú al presionar el botón */
+            }
+
+            .nosotros-grid {
+                grid-template-columns: 1fr; /* Una sola columna */
+            }
+
+            /* Cambia las cuadrículas a dos columnas */
+
+            .grados-grid,
+            .grid-tarjetas,
+            .equipo-grid,
+            .valores-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                letter-spacing: -2px; /* Ajusta separación de letras */
+            }
+        }
+
+        /* Configuración específica para celulares pequeños */
+
+        @media (max-width: 550px) {
+
+            section {
+                padding: 60px 6%; /* Reduce los espacios */
+            }
+
+            .hero {
+                min-height: 80vh; /* Altura de portada */
+                padding: 70px 6%; /* Espacio interior */
+            }
+
+            .marca img {
+                width: 38px;  /* Reduce ancho de los logos */
+                height: 38px; /* Reduce alto de los logos */
+            }
+
+            .marca-texto {
+                font-size: 13px; /* Reduce nombre de academia */
+            }
+
+            .marca-texto small {
+                font-size: 8px; /* Reduce subtítulo */
+            }
+
+            /* Mantiene dos columnas para cinturones e indicadores */
+
+            .franja,
+            .grados-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* Muestra una tarjeta por fila */
+
+            .grid-tarjetas,
+            .equipo-grid,
+            .valores-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grado {
+                padding: 16px; /* Reduce espacio de las tarjetas */
+            }
+
+            .nosotros-foto {
+                min-height: 280px; /* Reduce altura de fotografía */
+            }
+
+            .whatsapp {
+                bottom: 15px; /* Acerca botón al borde inferior */
+                right: 15px;  /* Acerca botón al borde derecho */
+            }
+        }
+
+        /* Respeta las preferencias de accesibilidad de usuarios
+           que tienen desactivadas las animaciones */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto; /* Elimina desplazamiento animado */
+            }
+
+            *, *::before, *::after {
+                animation: none !important;  /* Desactiva animaciones */
+                transition: none !important; /* Desactiva transiciones */
+            }
+
+            .revelar {
+                opacity: 1;      /* Mantiene contenido visible */
+                transform: none; /* Elimina desplazamientos */
+            }
+        }
+        /* ==========================================
+   SECCIÓN DE TORNEOS Y CAMPEONATOS
+=========================================== */
+
+.torneos {
+    background: #101010; /* Fondo de la sección */
+}
+
+.torneos-grid {
+    display: grid; /* Distribución en cuadrícula */
+    grid-template-columns: repeat(3, 1fr); /* Tres columnas */
+    gap: 25px; /* Separación entre tarjetas */
+}
+
+.torneo {
+    background: var(--panel); /* Fondo de tarjeta */
+    border: 1px solid var(--borde); /* Borde gris */
+    overflow: hidden; /* Evita que sobresalga la imagen */
+    transition: .3s; /* Animación suave */
+}
+
+.torneo:hover {
+    transform: translateY(-5px); /* Eleva la tarjeta */
+    border-color: var(--dorado); /* Destaca el borde */
+}
+
+.torneo img {
+    width: 100%; /* Ancho completo */
+    height: 250px; /* Altura de fotografía */
+    object-fit: cover; /* Evita deformaciones */
+    display: block; /* Elimina espacios inferiores */
+}
+
+.torneo-info {
+    padding: 25px; /* Espacio interior */
+}
+
+.torneo-info h3 {
+    font-size: 23px; /* Tamaño del título */
+    margin: 15px 0; /* Separación vertical */
+}
+
+.torneo-info p {
+    color: var(--gris); /* Color de descripción */
+    font-size: 14px; /* Tamaño del texto */
+    margin-bottom: 12px; /* Separación entre párrafos */
+}
+
+.estado-torneo {
+    display: inline-block; /* Etiqueta independiente */
+    background: var(--dorado); /* Fondo dorado */
+    color: #000; /* Texto negro */
+    padding: 5px 12px; /* Espacio interior */
+    font-size: 11px; /* Tamaño de letra */
+    font-weight: bold; /* Negrita */
+    text-transform: uppercase; /* Mayúsculas */
+}
+
+.torneo-finalizado {
+    background: #333333; /* Fondo gris */
+    color: #ffffff; /* Texto blanco */
+}
+
+.torneo-info .btn {
+    margin-top: 15px; /* Separación del botón */
+}
+
+/* Adaptación para tablets */
+
+@media (max-width: 950px) {
+    .torneos-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 550px) {
+    .torneos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+        /* ESCALAFÓN INTERACTIVO DE GRADOS */
+        .botones-niveles { display:flex; gap:12px; margin-bottom:25px; flex-wrap:wrap; }
+        .boton-nivel { flex:1; padding:15px 10px; background:var(--panel); color:var(--dorado); border:1px solid var(--dorado); font-weight:bold; text-transform:uppercase; }
+        .boton-nivel:hover, .boton-nivel[aria-pressed="true"] { background:var(--dorado); color:#090909; }
+        .panel-nivel[hidden] { display:none; }
+        .tabla-grados { min-width:0; table-layout:fixed; }
+        .tabla-grados th, .tabla-grados td { text-align:center; padding:14px 6px; overflow-wrap:anywhere; }
+        .tabla-grados td:last-child { color:var(--dorado); font-size:20px; font-weight:bold; }
+        .cinturon-marcial { width:85px; max-width:100%; height:auto; display:block; margin:auto; }
+        @media(max-width:550px) {
+            .botones-niveles { gap:6px; }
+            .boton-nivel { font-size:10px; padding:12px 4px; }
+            .tabla-grados th, .tabla-grados td { font-size:11px; padding:12px 3px; }
+            .tabla-grados td:last-child { font-size:16px; }
+        }
+
+    
+        /* SIGNIFICADO DE LOS CINTURONES */
+        .significado-cinturones { margin-top:70px; padding-top:50px; border-top:1px solid var(--borde); }
+        .significado-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+        .etapa-marcial { background:var(--panel); border:1px solid var(--borde); padding:30px 15px; text-align:center; transition:.3s; }
+        .etapa-marcial:hover { border-color:var(--dorado); }
+        .etapa-completa { grid-column:1 / -1; }
+        .dibujos-cinturones { display:flex; justify-content:center; align-items:center; gap:20px; margin-bottom:15px; }
+        .cinturon-filosofia { width:100px; max-width:45%; height:auto; }
+        .etapa-marcial h3 { color:var(--dorado); font-size:17px; text-transform:uppercase; letter-spacing:1px; margin-top:12px; }
+        .etapa-marcial p { color:var(--gris); font-size:13px; }
+        @media(max-width:550px) { .significado-grid { gap:10px; } .etapa-marcial { padding:20px 8px; } .dibujos-cinturones { gap:5px; } .cinturon-filosofia { width:60px; } .etapa-marcial h3 { font-size:12px; } }
+
+
+        /* PROGRAMA TÉCNICO POR CINTURÓN */
+        .programa-tecnico { margin-top:30px; }
+        .programa-tecnico > h3 { color:var(--dorado); margin-bottom:15px; text-transform:uppercase; }
+        .programa-cinturon { background:var(--panel); border:1px solid var(--borde); margin-bottom:12px; }
+        .programa-cinturon summary { padding:18px; cursor:pointer; font-weight:bold; color:var(--blanco); }
+        .programa-cinturon summary::marker { color:var(--dorado); }
+        .programa-cinturon[open] summary { border-bottom:1px solid var(--borde); }
+        .programa-contenido { padding:20px; }
+        .programa-contenido h4 { color:var(--dorado); margin:16px 0 6px; }
+        .programa-contenido h4:first-child { margin-top:0; }
+        .programa-contenido ul { padding-left:22px; }
+        .programa-contenido p, .programa-contenido li { color:var(--blanco); font-size:14px; }
+
+    </style>
+
+    <!-- Aquí termina el código CSS -->
+
+</head>
+
+<!-- ==========================================
+     AQUÍ COMIENZA EL CONTENIDO VISIBLE
+     Todo lo que está dentro de body corresponde
+     al contenido que verá el visitante.
+=========================================== -->
+
+<body>
+
+    <!-- ==========================================
+         20. ENCABEZADO, LOGOS Y NAVEGACIÓN
+    =========================================== -->
+
+    <header>
+
+        <!-- Contenedor principal del encabezado -->
+
+        <div class="navbar">
+
+            <!-- Al presionar la marca se vuelve al inicio -->
+
+            <a href="#inicio" class="marca">
+
+                <!-- PRIMER LOGO
+                     Debe estar dentro de la carpeta imagenes.
+                     onerror oculta la imagen si no existe. -->
+
+                <img src="imagenes/logo1.png"
+                     alt="Logo academia"
+                     onerror="this.hidden=true">
+
+                <!-- SEGUNDO LOGO
+                     Puedes eliminarlo si solo necesitas un logo. -->
+
+                <img src="imagenes/logo2.png"
+                     alt="Logo organización"
+                     onerror="this.hidden=true">
+
+                <!-- PERSONALIZABLE: nombre de la academia -->
+
+                <div class="marca-texto">
+
+                    KICKBOXING
+
+                    <!-- Subtítulo debajo del nombre -->
+
+                    <small>ACADEMIA MARCIAL</small>
+
+                </div>
+
+            </a>
+
+            <!-- Botón de menú para celulares.
+                 Los atributos aria mejoran la accesibilidad. -->
+
+            <button class="menu-btn"
+                    id="menuBtn"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="menu">
+
+                ☰
+
+            </button>
+
+            <!-- Menú de navegación.
+                 Cada href apunta al id de una sección. -->
+
+            <nav id="menu">
+
+                <a href="#inicio">Inicio</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="#disciplinas">Disciplinas</a>
+                <a href="#grados">Grados</a>
+                <a href="#valores">Valores</a>
+                <a href="#equipo">Equipo</a>
+                <a href="#torneos">Torneos</a>
+                <a href="#contacto">Contacto</a>
+                
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- Main identifica el contenido principal de la página -->
+
+    <main>
+
+        <!-- ==========================================
+             21. PORTADA PRINCIPAL
+        =========================================== -->
+
+        <!-- El id inicio permite llegar desde el menú -->
+
+        <section class="hero" id="inicio">
+
+            <div class="hero-contenido">
+
+                <!-- PERSONALIZABLE: frase pequeña superior -->
+
+                <span class="etiqueta">
+                    Formación · Disciplina · Superación
+                </span>
+
+                <!-- PERSONALIZABLE: título principal.
+                     br genera un salto de línea.
+                     span permite destacar una palabra en dorado. -->
+
+                <h1>
+                    Más que<br>
+                    un <span>combate.</span>
+                </h1>
+
+                <!-- PERSONALIZABLE: descripción principal -->
+
+                <p>
+                    Formamos artistas marciales preparados para
+                    superar sus propios límites, dentro y fuera
+                    del área de entrenamiento.
+                </p>
+
+                <!-- Botones principales de la portada -->
+
+                <div class="botones">
+
+                    <!-- Lleva a la sección de contacto -->
+
+                    <a href="#contacto" class="btn">
+                        Comienza tu entrenamiento
+                    </a>
+
+                    <!-- Lleva al programa de cinturones -->
+
+                    <a href="#grados" class="btn btn-secundario">
+                        Programa de formación
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             22. INDICADORES DE LA ACADEMIA
+        =========================================== -->
+
+        <!-- Puedes modificar los números y descripciones -->
+
+        <div class="franja">
+
+            <div class="franja-item">
+                <strong>10</strong>
+                <span>Grados de formación</span>
+            </div>
+
+            <div class="franja-item">
+                <strong>K-1</strong>
+                <span>Entrenamiento técnico</span>
+            </div>
+
+            <div class="franja-item">
+                <strong>3</strong>
+                <span>Valores marciales</span>
+            </div>
+
+            <div class="franja-item">
+                <strong>100%</strong>
+                <span>Compromiso</span>
+            </div>
+
+        </div>
+
+        <!-- ==========================================
+             23. PRESENTACIÓN DE LA ACADEMIA
+        =========================================== -->
+
+        <section id="nosotros">
+
+            <!-- Distribuye fotografía y texto en dos columnas -->
+
+            <div class="contenedor nosotros-grid">
+
+                <!-- La fotografía se configura en el CSS,
+                     dentro de la clase nosotros-foto -->
+
+                <div class="nosotros-foto">
+
+                    <div class="foto-texto">
+                        ESPÍRITU MARCIAL
+                    </div>
+
+                </div>
+
+                <!-- Columna que contiene los textos -->
+
+                <div class="nosotros-texto">
+
+                    <div class="titulo-seccion">
+
+                        <span class="etiqueta">
+                            Nuestra identidad
+                        </span>
+
+                        <h2>
+                            El camino del <span>artista marcial</span>
+                        </h2>
+
+                        <!-- Línea decorativa dorada -->
+
+                        <div class="linea"></div>
+
+                    </div>
+
+                    <!-- PERSONALIZABLE: historia de la academia -->
+
+                    <p>
+                        Nuestra academia promueve la práctica del
+                        Kickboxing como una herramienta de desarrollo
+                        físico, mental y personal.
+                    </p>
+
+                    <p>
+                        Buscamos formar alumnos con sólidos conocimientos
+                        técnicos, autocontrol, disciplina y respeto por
+                        sus compañeros, instructores y maestros.
+                    </p>
+
+                    <p>
+                        Cada entrenamiento representa una oportunidad
+                        para aprender, crecer y construir una mejor
+                        versión de nosotros mismos.
+                    </p>
+
+                    <!-- Botón que lleva a los valores marciales -->
+
+                    <a href="#valores" class="btn">
+                        Nuestra filosofía
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             24. DISCIPLINAS DE ENTRENAMIENTO
+
+             Cada article representa una tarjeta.
+             Para agregar otra disciplina, copia un
+             bloque article completo y modifica su texto.
+        =========================================== -->
+
+        <section id="disciplinas" class="disciplinas">
+
+            <div class="contenedor">
+
+                <!-- Título de la sección -->
+
+                <div class="titulo-seccion">
+
+                    <span class="etiqueta">Entrenamiento</span>
+
+                    <h2>Nuestras <span>disciplinas</span></h2>
+
+                    <div class="linea"></div>
+
+                </div>
+
+                <!-- Contenedor de todas las tarjetas -->
+
+                <div class="grid-tarjetas">
+
+                    <!-- DISCIPLINA 1 -->
+
+                    <article class="tarjeta">
+
+                        <div class="numero">01</div>
+
+                        <h3>Kickboxing</h3>
+
+                        <p>
+                            Desarrollo de técnicas de puños, patadas,
+                            desplazamientos, defensas y combinaciones.
+                        </p>
+
+                    </article>
+
+                    <!-- DISCIPLINA 2 -->
+
+                    <article class="tarjeta">
+
+                        <div class="numero">02</div>
+
+                        <h3>K-1</h3>
+
+                        <p>
+                            Combinaciones de boxeo, patadas y rodillas,
+                            aplicadas mediante ejercicios técnicos
+                            y trabajo controlado en parejas.
+                        </p>
+
+                    </article>
+
+                    <!-- DISCIPLINA 3 -->
+
+                    <article class="tarjeta">
+
+                        <div class="numero">03</div>
+
+                        <h3>Preparación física</h3>
+
+                        <p>
+                            Desarrollo de resistencia, fuerza,
+                            coordinación, movilidad y acondicionamiento
+                            físico específico.
+                        </p>
+
+                    </article>
+
+                    <!-- DISCIPLINA 4 -->
+
+                    <article class="tarjeta">
+
+                        <div class="numero">04</div>
+
+                        <h3>Combate deportivo</h3>
+
+                        <p>
+                            Aplicación progresiva de técnicas,
+                            estrategia, distancia y control,
+                            priorizando la seguridad.
+                        </p>
+
+                    </article>
+
+                    <!-- DISCIPLINA 5 -->
+
+                    <article class="tarjeta">
+
+                        <div class="numero">05</div>
+
+                        <h3>Formación marcial</h3>
+
+                        <p>
+                            Desarrollo de valores, etiqueta deportiva,
+                            autocontrol y responsabilidad.
+                        </p>
+
+                    </article>
+
+                    <!-- DISCIPLINA 6 -->
+
+                    <article class="tarjeta">
+
+                        <div class="numero">06</div>
+
+                        <h3>Exámenes de grado</h3>
+
+                        <p>
+                            Evaluación progresiva de competencias
+                            técnicas, físicas y conductuales.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             25. PROGRAMA DE FORMACIÓN MARCIAL
+
+             Aquí puedes modificar los contenidos de
+             cada cinturón según el programa del maestro.
+
+             style="--color:..." define el color
+             específico de cada cinturón.
+        =========================================== -->
+
+        <section id="grados">
+
+            <div class="contenedor">
+
+                <div class="titulo-seccion">
+
+                    <span class="etiqueta">Progresión marcial</span>
+
+                    <h2>Programa de <span>formación</span></h2>
+
+                    <div class="linea"></div>
+
+                    <p>
+                        Cada cinturón representa una etapa de aprendizaje,
+                        esfuerzo, compromiso y crecimiento personal.
+                    </p>
+
+                </div>
+
+                <!-- Escalafón de grados: tres niveles -->
+                <div class="escalafon-grados">
+                    <div class="botones-niveles" role="group" aria-label="Niveles marciales">
+                        <button type="button" class="boton-nivel" aria-pressed="true" aria-controls="nivel-basico" onclick="mostrarNivelMarcial('basico', this)">Nivel básico</button>
+                        <button type="button" class="boton-nivel" aria-pressed="false" aria-controls="nivel-intermedio" onclick="mostrarNivelMarcial('intermedio', this)">Nivel intermedio</button>
+                        <button type="button" class="boton-nivel" aria-pressed="false" aria-controls="nivel-avanzado" onclick="mostrarNivelMarcial('avanzado', this)">Nivel avanzado</button>
+                    </div>
+                    <div class="panel-nivel" id="nivel-basico">
+                        <table class="tabla-grados" aria-label="Nivel Básico">
+                            <thead><tr><th>Orden</th><th>Cinturón</th><th>Distintivo</th><th>Grado</th></tr></thead>
+                            <tbody>
+                                <tr><td>Primero</td><td>Amarillo</td><td><svg class="cinturon-marcial" viewBox="0 0 100 65" aria-hidden="true"><g fill="#f5dc16" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g></svg></td><td>B1</td></tr>
+                                <tr><td>Segundo</td><td>Naranja</td><td><svg class="cinturon-marcial" viewBox="0 0 100 65" aria-hidden="true"><g fill="#f59b13" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g></svg></td><td>B2</td></tr>
+                                <tr><td>Tercero</td><td>Verde</td><td><svg class="cinturon-marcial" viewBox="0 0 100 65" aria-hidden="true"><g fill="#159447" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g></svg></td><td>B3</td></tr>
+                            </tbody>
+                        </table>
+
+                        <!-- PROGRAMA TÉCNICO: NIVEL BÁSICO -->
+                        <div class="programa-tecnico">
+                            <h3>Programa técnico por cinturón</h3>
+                            <details class="programa-cinturon">
+                                <summary>B1 · Cinturón Amarillo — Ver programa técnico</summary>
+                                <div class="programa-contenido">
+                                    <h4>I. Fundamentos técnicos básicos</h4>
+                                    <ul>
+                                        <li>Guardia de combate.</li>
+                                        <li>Desplazamientos (pasos planos).</li>
+                                    </ul>
+                                    <h4>II. Transiciones</h4>
+                                    <ul>
+                                        <li>P – SBS – ST</li>
+                                    </ul>
+                                    <h4>III. Técnicas base de puños</h4>
+                                    <p>Método Numeral (Ambas Guardias)</p>
+                                    <ul>
+                                        <li>1 – 2 – 3 – 4 – 5 – 6</li>
+                                    </ul>
+                                    <h4>IV. Técnicas base de piernas</h4>
+                                    <p>Método Descriptivo (Ambas Guardias)</p>
+                                    <ul>
+                                        <li>FRONTAL</li>
+                                        <li>CIRCULAR MEDIA</li>
+                                    </ul>
+                                    <h4>V. Técnica distintiva</h4>
+                                    <ul>
+                                        <li>LOW KICK</li>
+                                    </ul>
+                                    <h4>VI. Sombra</h4>
+                                    <p>1 asalto de 3 minutos.</p>
+                                    <h4>VII. Sparring</h4>
+                                    <p>3 asaltos de 3 minutos por 1 minuto de descanso.</p>
+                                </div>
+                            </details>
+                            <details class="programa-cinturon">
+                                <summary>B2 · Cinturón Naranja — Ver programa técnico</summary>
+                                <div class="programa-contenido">
+                                    <h4>I. Fundamentos técnicos básicos</h4>
+                                    <ul>
+                                        <li>Guardia de combate.</li>
+                                        <li>Desplazamientos (pasos planos).</li>
+                                        <li>Desplazamientos (giros/pivot).</li>
+                                    </ul>
+                                    <h4>II. Transiciones</h4>
+                                    <ul>
+                                        <li>P – SBS – ST</li>
+                                        <li>NS – S</li>
+                                    </ul>
+                                    <h4>III. Técnicas base de puños</h4>
+                                    <p>Método Numeral (Ambas Guardias)</p>
+                                    <ul>
+                                        <li>1 – 2 – 3 – 4 – 5 – 6</li>
+                                    </ul>
+                                    <h4>IV. Técnicas base de piernas</h4>
+                                    <p>Método Descriptivo (Ambas Guardias)</p>
+                                    <ul>
+                                        <li>FRONTAL</li>
+                                        <li>CIRCULAR MEDIA</li>
+                                    </ul>
+                                    <h4>V. Técnica distintiva</h4>
+                                    <ul>
+                                        <li>7 – 8</li>
+                                        <li>LOW KICK</li>
+                                        <li>AXE KICK</li>
+                                    </ul>
+                                    <h4>VI. Sombra</h4>
+                                    <p>1 asalto de 3 minutos.</p>
+                                    <h4>VII. Sparring</h4>
+                                    <p>3 asaltos de 3 minutos por 1 minuto de descanso.</p>
+                                </div>
+                            </details>
+                            <details class="programa-cinturon">
+                                <summary>B3 · Cinturón Verde — Ver programa técnico</summary>
+                                <div class="programa-contenido">
+                                    <h4>I. Fundamentos técnicos básicos</h4>
+                                    <ul>
+                                        <li>Guardia de combate.</li>
+                                        <li>Desplazamientos (pasos planos).</li>
+                                        <li>Desplazamientos (giros/pivot).</li>
+                                        <li>Desplazamientos (diagonales/movimientos pendulares).</li>
+                                    </ul>
+                                    <h4>II. Transiciones</h4>
+                                    <ul>
+                                        <li>P – SBS – ST</li>
+                                        <li>NS – S</li>
+                                    </ul>
+                                    <h4>III. Técnicas base de puños</h4>
+                                    <p>Método Numeral (Ambas Guardias)</p>
+                                    <ul>
+                                        <li>1 – 2 – 3 – 4 – 5 – 6</li>
+                                    </ul>
+                                    <h4>IV. Técnicas base de piernas</h4>
+                                    <p>Método Descriptivo (Ambas Guardias)</p>
+                                    <ul>
+                                        <li>FRONTAL</li>
+                                        <li>CIRCULAR MEDIA</li>
+                                    </ul>
+                                    <h4>V. Técnica distintiva</h4>
+                                    <ul>
+                                        <li>7 – 8 – 9 – 10 – 11 – 12</li>
+                                        <li>LOW KICK</li>
+                                        <li>AXE KICK</li>
+                                        <li>BACK KICK</li>
+                                    </ul>
+                                    <h4>VI. Sombra</h4>
+                                    <p>1 asalto de 3 minutos.</p>
+                                    <h4>VII. Sparring</h4>
+                                    <p>3 asaltos de 3 minutos por 1 minuto de descanso.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                    <div class="panel-nivel" id="nivel-intermedio" hidden>
+                        <table class="tabla-grados" aria-label="Nivel Intermedio">
+                            <thead><tr><th>Orden</th><th>Cinturón</th><th>Distintivo</th><th>Grado</th></tr></thead>
+                            <tbody>
+                                <tr><td>Cuarto</td><td>Azul</td><td><svg class="cinturon-marcial" viewBox="0 0 100 65" aria-hidden="true"><g fill="#1949bf" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g></svg></td><td>I1</td></tr>
+                                <tr><td>Quinto</td><td>Púrpura</td><td><svg class="cinturon-marcial" viewBox="0 0 100 65" aria-hidden="true"><g fill="#8926a4" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g></svg></td><td>I2</td></tr>
+                                <tr><td>Sexto</td><td>Rojo</td><td><svg class="cinturon-marcial" viewBox="0 0 100 65" aria-hidden="true"><g fill="#db2028" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g></svg></td><td>I3</td></tr>
+                                <tr><td>Séptimo</td><td>Marrón</td><td><svg class="cinturon-marcial" viewBox="0 0 100 65" aria-hidden="true"><g fill="#805020" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g></svg></td><td>I4</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="panel-nivel" id="nivel-avanzado" hidden>
+                        <table class="tabla-grados" aria-label="Nivel Avanzado">
+                            <thead><tr><th>Orden</th><th>Cinturón</th><th>Distintivo</th><th>Grado</th></tr></thead>
+                            <tbody>
+                                <tr><td>Octavo</td><td>Rojo-Negro</td><td><svg class="cinturon-marcial" viewBox="0 0 100 65" aria-hidden="true"><g fill="#db2028" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g><path d="M13 24 Q50 37 87 24 M43 37 L30 59 M56 37 L71 59" stroke="#080808" stroke-width="5" fill="none"/></svg></td><td>A1</td></tr>
+                                <tr><td>Noveno</td><td>Marrón-Negro</td><td><svg class="cinturon-marcial" viewBox="0 0 100 65" aria-hidden="true"><g fill="#805020" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g><path d="M13 24 Q50 37 87 24 M43 37 L30 59 M56 37 L71 59" stroke="#080808" stroke-width="5" fill="none"/></svg></td><td>A2</td></tr>
+                                <tr><td>Décimo</td><td>Negro</td><td><svg class="cinturon-marcial" viewBox="0 0 100 65" aria-hidden="true"><g fill="#171717" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g></svg></td><td>A3</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Nota aclaratoria del programa -->
+
+                <p class="nota">
+                    Programa referencial. Los contenidos y requisitos
+                    específicos de graduación son definidos por la
+                    dirección técnica de la academia.
+                </p>
+
+            
+                <!-- SIGNIFICADO DE LOS CINTURONES -->
+                <div class="significado-cinturones">
+                    <div class="titulo-seccion">
+                        <span class="etiqueta">Filosofía y evolución</span>
+                        <h2>El significado de <span>cada cinturón</span></h2>
+                        <div class="linea"></div>
+                        <p>Cada cinturón simboliza una etapa en el camino de formación y crecimiento del artista marcial.</p>
+                    </div>
+                    <div class="significado-grid">
+                        <article class="etapa-marcial etapa-completa">
+                            <div class="dibujos-cinturones"><svg class="cinturon-filosofia" viewBox="0 0 100 65" aria-hidden="true"><g fill="#ffffff" stroke="#999" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g></svg></div>
+                            <p>Blanco</p>
+                            <h3>Inocencia y pureza</h3>
+                        </article>
+                        <article class="etapa-marcial">
+                            <div class="dibujos-cinturones"><svg class="cinturon-filosofia" viewBox="0 0 100 65" aria-hidden="true"><g fill="#f5dc16" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g></svg></div>
+                            <p>Amarillo</p>
+                            <h3>Descubrimiento</h3>
+                        </article>
+                        <article class="etapa-marcial">
+                            <div class="dibujos-cinturones"><svg class="cinturon-filosofia" viewBox="0 0 100 65" aria-hidden="true"><g fill="#f59b13" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g></svg><svg class="cinturon-filosofia" viewBox="0 0 100 65" aria-hidden="true"><g fill="#159447" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g></svg></div>
+                            <p>Naranja y verde</p>
+                            <h3>Entendimiento</h3>
+                        </article>
+                        <article class="etapa-marcial">
+                            <div class="dibujos-cinturones"><svg class="cinturon-filosofia" viewBox="0 0 100 65" aria-hidden="true"><g fill="#1949bf" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g></svg><svg class="cinturon-filosofia" viewBox="0 0 100 65" aria-hidden="true"><g fill="#8926a4" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g></svg></div>
+                            <p>Azul y púrpura</p>
+                            <h3>Desarrollo</h3>
+                        </article>
+                        <article class="etapa-marcial">
+                            <div class="dibujos-cinturones"><svg class="cinturon-filosofia" viewBox="0 0 100 65" aria-hidden="true"><g fill="#db2028" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g></svg><svg class="cinturon-filosofia" viewBox="0 0 100 65" aria-hidden="true"><g fill="#805020" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g></svg></div>
+                            <p>Rojo y marrón</p>
+                            <h3>Progreso</h3>
+                        </article>
+                        <article class="etapa-marcial etapa-completa">
+                            <div class="dibujos-cinturones"><svg class="cinturon-filosofia" viewBox="0 0 100 65" aria-hidden="true"><g fill="#db2028" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g><path d="M13 24 Q50 37 87 24 M43 37 L30 59 M56 37 L71 59" stroke="#080808" stroke-width="5" fill="none"/></svg><svg class="cinturon-filosofia" viewBox="0 0 100 65" aria-hidden="true"><g fill="#805020" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g><path d="M13 24 Q50 37 87 24 M43 37 L30 59 M56 37 L71 59" stroke="#080808" stroke-width="5" fill="none"/></svg></div>
+                            <p>Rojo-negro y marrón-negro</p>
+                            <h3>Preparación y control</h3>
+                        </article>
+                        <article class="etapa-marcial etapa-completa">
+                            <div class="dibujos-cinturones"><svg class="cinturon-filosofia" viewBox="0 0 100 65" aria-hidden="true"><g fill="#171717" stroke="#eee" stroke-width="1.3" stroke-linejoin="round"><ellipse cx="50" cy="17" rx="39" ry="10"/><path d="M11 17 Q50 30 89 17 L88 28 Q50 40 12 28 Z"/><path d="M43 29 L23 57 L38 62 L54 34 Z"/><path d="M53 29 L78 57 L64 62 L46 34 Z"/><path d="M42 23 L58 23 L61 34 L48 39 L39 31 Z"/></g></svg></div>
+                            <p>Negro</p>
+                            <h3>Comienzo del perfeccionamiento y responsabilidad</h3>
+                        </article>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             26. VALORES MARCIALES
+
+             Puedes agregar valores copiando un bloque
+             article con la clase valor.
+        =========================================== -->
+
+        <section id="valores" class="valores">
+
+            <div class="contenedor">
+
+                <div class="titulo-seccion">
+
+                    <span class="etiqueta">Nuestra filosofía</span>
+
+                    <h2>Valores <span>marciales</span></h2>
+
+                    <div class="linea"></div>
+
+                </div>
+
+                <div class="valores-grid">
+
+                    <!-- VALOR 1 -->
+
+                    <article class="valor">
+
+                        <h3>Respeto</h3>
+
+                        <p>
+                            Reconocer la dignidad de cada persona,
+                            independiente de su experiencia o grado.
+                        </p>
+
+                    </article>
+
+                    <!-- VALOR 2 -->
+
+                    <article class="valor">
+
+                        <h3>Lealtad</h3>
+
+                        <p>
+                            Construir relaciones basadas en la confianza,
+                            el compromiso y el respeto mutuo.
+                        </p>
+
+                    </article>
+
+                    <!-- VALOR 3 -->
+
+                    <article class="valor">
+
+                        <h3>Honor</h3>
+
+                        <p>
+                            Actuar con integridad, rectitud y coherencia
+                            dentro y fuera de la academia.
+                        </p>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             27. FRASE MARCIAL
+
+             Puedes reemplazar esta frase por una
+             reflexión o enseñanza de tu maestro.
+        =========================================== -->
+
+        <div class="frase">
+
+            <!-- Blockquote identifica una cita o reflexión -->
+
+            <blockquote>
+
+                "El cinturón representa el camino recorrido.
+
+                <span>
+                    La conducta representa al artista marcial.
+                </span>"
+
+            </blockquote>
+
+        </div>
+
+        <!-- ==========================================
+             28. PRESENTACIÓN DEL EQUIPO MARCIAL
+
+             PERSONALIZABLE:
+             Fotografías, nombres, grados y cargos.
+
+             Para agregar más integrantes, copia un
+             article completo con la clase instructor.
+        =========================================== -->
+
+        <section id="equipo">
+
+            <div class="contenedor">
+
+                <div class="titulo-seccion">
+
+                    <span class="etiqueta">Liderazgo y experiencia</span>
+
+                    <h2>Nuestro <span>equipo marcial</span></h2>
+
+                    <div class="linea"></div>
+
+                </div>
+
+                <div class="equipo-grid">
+
+                    <!-- TARJETA DEL MAESTRO -->
+
+                    <article class="instructor">
+
+                        <!-- Fotografía del maestro.
+                             loading lazy retrasa la carga hasta
+                             que la imagen esté cerca de la pantalla. -->
+
+                        <img src="imagenes/maestro.jpg"
+                             alt="Maestro de la academia"
+                             loading="lazy"
+                             onerror="this.style.display='none'">
+
+                        <div class="instructor-info">
+
+                            <!-- Cargo del maestro -->
+
+                            <small>DIRECCIÓN TÉCNICA</small>
+
+                            <!-- Escribe aquí el nombre real -->
+
+                            <h3>Nombre del maestro</h3>
+
+                            <!-- Escribe aquí su grado y trayectoria -->
+
+                            <p>Grado marcial y trayectoria profesional.</p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- PRIMER INTEGRANTE DEL EQUIPO -->
+
+                    <article class="instructor">
+
+                        <img src="imagenes/instructor1.jpg"
+                             alt="Integrante del equipo marcial"
+                             loading="lazy"
+                             onerror="this.style.display='none'">
+
+                        <div class="instructor-info">
+
+                            <small>EQUIPO DE APOYO</small>
+
+                            <h3>Nombre del integrante</h3>
+
+                            <p>Grado marcial y funciones de apoyo.</p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- SEGUNDO INTEGRANTE DEL EQUIPO -->
+
+                    <article class="instructor">
+
+                        <img src="imagenes/instructor2.jpg"
+                             alt="Integrante del equipo marcial"
+                             loading="lazy"
+                             onerror="this.style.display='none'">
+
+                        <div class="instructor-info">
+
+                            <small>EQUIPO DE APOYO</small>
+
+                            <h3>Nombre del integrante</h3>
+
+                            <p>Grado marcial y funciones de apoyo.</p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             29. HORARIOS DE ENTRENAMIENTO
+
+             Aquí puedes modificar días, horas,
+             disciplinas y niveles de las clases.
+        =========================================== -->
+<!-- ==========================================
+     TORNEOS Y CAMPEONATOS
+
+     Aquí puedes publicar eventos deportivos,
+     fechas, lugares, inscripciones y resultados.
+=========================================== -->
+
+<section id="torneos" class="torneos">
+
+    <div class="contenedor">
+
+        <!-- Encabezado de la sección -->
+
+        <div class="titulo-seccion">
+
+            <span class="etiqueta">
+                Competencia deportiva
+            </span>
+
+            <h2>Torneos y <span>campeonatos</span></h2>
+
+            <div class="linea"></div>
+
+            <p>
+                Representamos nuestros valores marciales
+                dentro y fuera del ring, promoviendo la
+                competencia deportiva, el respeto y la
+                superación personal.
+            </p>
+
+        </div>
+
+        <!-- Contenedor de los torneos -->
+
+        <div class="torneos-grid">
+
+            <!-- TORNEO 1: PRÓXIMO EVENTO -->
+
+            <article class="torneo">
+
+                <!-- Fotografía o afiche del torneo -->
+
+                <img src="imagenes/torneo1.jpg"
+                     alt="Próximo campeonato"
+                     loading="lazy"
+                     onerror="this.style.display='none'">
+
+                <div class="torneo-info">
+
+                    <!-- Estado del evento -->
+
+                    <span class="estado-torneo">
+                        Próximamente
+                    </span>
+
+                    <!-- Nombre del campeonato -->
+
+                    <h3>Próximo campeonato</h3>
+
+                    <!-- Información del evento -->
+
+                    <p><strong>Fecha:</strong> Por confirmar</p>
+
+                    <p><strong>Lugar:</strong> Por confirmar</p>
+
+                    <p><strong>Modalidad:</strong> Kickboxing / K-1</p>
+
+                    <p>
+                        Encuentro deportivo orientado al
+                        desarrollo competitivo de nuestros alumnos.
+                    </p>
+
+                    <!-- Botón de consulta por WhatsApp -->
+
+                    <a href="#" class="btn enlace-whatsapp">
+                        Más información
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- TORNEO 2: INSCRIPCIONES -->
+
+            <article class="torneo">
+
+                <img src="imagenes/torneo2.jpg"
+                     alt="Torneo deportivo"
+                     loading="lazy"
+                     onerror="this.style.display='none'">
+
+                <div class="torneo-info">
+
+                    <span class="estado-torneo">
+                        Por confirmar
+                    </span>
+
+                    <h3>Encuentro deportivo</h3>
+
+                    <p><strong>Fecha:</strong> Por confirmar</p>
+
+                    <p><strong>Lugar:</strong> Por confirmar</p>
+
+                    <p><strong>Categorías:</strong> Por confirmar</p>
+
+                    <p>
+                        Instancia de participación y aprendizaje
+                        para deportistas de distintos niveles.
+                    </p>
+
+                    <a href="#" class="btn enlace-whatsapp">
+                        Consultar inscripción
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- TORNEO 3: HISTORIAL DE COMPETENCIAS -->
+
+            <article class="torneo">
+
+                <img src="imagenes/torneo3.jpg"
+                     alt="Historial de competencias"
+                     loading="lazy"
+                     onerror="this.style.display='none'">
+
+                <div class="torneo-info">
+
+                    <span class="estado-torneo torneo-finalizado">
+                        Historial
+                    </span>
+
+                    <h3>Resultados deportivos</h3>
+
+                    <p>
+                        Espacio destinado a reconocer la
+                        participación, esfuerzo y logros de
+                        nuestros competidores.
+                    </p>
+
+                    <p>
+                        Próximamente se publicarán resultados,
+                        fotografías y reconocimientos.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <section id="horarios" class="horarios">
+
+            <div class="contenedor">
+
+                <div class="titulo-seccion">
+
+                    <span class="etiqueta">Planifica tu entrenamiento</span>
+
+                    <h2>Horarios de <span>clases</span></h2>
+
+                    <div class="linea"></div>
+
+                </div>
+
+                <!-- Contenedor que permite desplazar la tabla -->
+
+                <div class="tabla-contenedor">
+
+                    <!-- Table crea una tabla -->
+
+                    <table>
+
+                        <!-- Thead contiene los encabezados -->
+
+                        <thead>
+
+                            <!-- Tr representa una fila -->
+
+                            <tr>
+
+                                <!-- Th representa una celda de encabezado -->
+
+                                <th>Día</th>
+                                <th>Horario</th>
+                                <th>Clase</th>
+                                <th>Nivel</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <!-- Tbody contiene los datos de la tabla -->
+
+                        <tbody>
+
+                            <!-- HORARIO 1 -->
+
+                            <tr>
+
+                                <!-- Td representa una celda de datos -->
+
+                                <td>Lunes</td>
+                                <td>Por confirmar</td>
+                                <td>Kickboxing</td>
+                                <td>Todo nivel</td>
+
+                            </tr>
+
+                            <!-- HORARIO 2 -->
+
+                            <tr>
+
+                                <td>Miércoles</td>
+                                <td>Por confirmar</td>
+                                <td>Kickboxing / K-1</td>
+                                <td>Todo nivel</td>
+
+                            </tr>
+
+                            <!-- HORARIO 3 -->
+
+                            <tr>
+
+                                <td>Viernes</td>
+                                <td>Por confirmar</td>
+                                <td>Entrenamiento técnico</td>
+                                <td>Todo nivel</td>
+
+                            </tr>
+
+                            <!-- Para agregar otro horario,
+                                 copia una fila tr completa. -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="nota">
+                    Horarios referenciales, sujetos a confirmación.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             30. CONTACTO E INSCRIPCIONES
+        =========================================== -->
+
+        <section id="contacto" class="contacto">
+
+            <span class="etiqueta">
+                Tu camino comienza aquí
+            </span>
+
+            <!-- Título de invitación -->
+
+            <h2>
+
+                Supera tus<br>
+
+                <span>propios límites.</span>
+
+            </h2>
+
+            <!-- Descripción para futuros alumnos -->
+
+            <p>
+                No necesitas experiencia previa para comenzar.
+                Entrena, aprende y forma parte de nuestra comunidad marcial.
+            </p>
+
+            <!-- El enlace de WhatsApp se configura automáticamente
+                 mediante el código JavaScript ubicado al final -->
+
+            <a href="#" class="btn enlace-whatsapp">
+                Consultar por clases
+            </a>
+
+            <!-- PERSONALIZABLE: dirección real de la academia -->
+
+            <p>
+
+                Santiago, Chile<br>
+
+                Dirección de la academia por confirmar.
+
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         31. PIE DE PÁGINA
+
+         Contiene el nombre de la academia,
+         valores marciales y derechos reservados.
+    =========================================== -->
+
+    <footer>
+
+        <!-- PERSONALIZABLE: nombre institucional -->
+
+        <strong>
+            KICKBOXING | ACADEMIA MARCIAL
+        </strong>
+
+        <p>
+            Disciplina · Respeto · Honor · Lealtad
+        </p>
+
+        <!-- El año se actualiza automáticamente con JavaScript -->
+
+        <p>
+
+            © <span id="anio"></span> Academia Marcial.
+
+            Todos los derechos reservados.
+
+        </p>
+
+    </footer>
+
+    <!-- ==========================================
+         32. BOTÓN FLOTANTE DE WHATSAPP
+
+         Permanece visible mientras el usuario
+         navega por toda la página.
+    =========================================== -->
+
+    <a href="#"
+       class="whatsapp enlace-whatsapp"
+       aria-label="Consultar por WhatsApp">
+
+        WhatsApp
+
+    </a>
+
+    <!-- ==========================================
+         33. JAVASCRIPT
+
+         JavaScript permite que la página tenga
+         funcionalidades e interacciones.
+    =========================================== -->
+
+    <script>
+
+        // ==========================================
+        // CONFIGURACIÓN DE WHATSAPP
+        // ==========================================
+
+        // PERSONALIZABLE:
+        // Reemplaza TU_NUMERO por el teléfono real.
+        // Formato chileno: 569 seguido de 8 dígitos.
+        // No debes utilizar espacios ni el signo +.
+
+        const numeroWhatsApp = "TU_NUMERO";
+
+        // Mensaje automático que aparecerá en WhatsApp.
+        // encodeURIComponent convierte el texto a un formato
+        // compatible con las direcciones web.
+
+        const mensaje = encodeURIComponent(
+            "Hola, me gustaría recibir información sobre las clases de Kickboxing."
+        );
+
+        // Busca todos los botones que tienen
+        // la clase enlace-whatsapp.
+
+        document.querySelectorAll(".enlace-whatsapp").forEach(enlace => {
+
+            // Comprueba que el número tenga un formato
+            // válido para un celular chileno.
+
+            if (/^569\d{8}$/.test(numeroWhatsApp)) {
+
+                // Construye la dirección de WhatsApp
+                // utilizando el número y mensaje configurados.
+
+                enlace.href =
+                    `https://wa.me/${numeroWhatsApp}?text=${mensaje}`;
+
+                // Abre WhatsApp en una pestaña nueva.
+
+                enlace.target = "_blank";
+
+                // Protege la página al abrir otra pestaña.
+
+                enlace.rel = "noopener noreferrer";
+
+            } else {
+
+                // Si el número no está configurado,
+                // muestra un aviso al presionar el botón.
+
+                enlace.addEventListener("click", evento => {
+
+                    // Evita que el enlace cambie de página.
+
+                    evento.preventDefault();
+
+                    // Muestra un mensaje de advertencia.
+
+                    alert("El número de contacto aún no está configurado.");
+
+                });
+
+            }
+
+        });
+
+        // ==========================================
+        // MENÚ DE NAVEGACIÓN PARA CELULARES
+        // ==========================================
+
+        // Busca el botón del menú mediante su identificador.
+
+        const menuBtn = document.getElementById("menuBtn");
+
+        // Busca el menú de navegación.
+
+        const menu = document.getElementById("menu");
+
+        // Ejecuta una función cada vez que
+        // el usuario presiona el botón del menú.
+
+        menuBtn.addEventListener("click", () => {
+
+            // Agrega o elimina la clase activo.
+            // Esto permite mostrar u ocultar el menú.
+
+            const abierto = menu.classList.toggle("activo");
+
+            // Informa si el menú está abierto o cerrado.
+            // Mejora la accesibilidad.
+
+            menuBtn.setAttribute("aria-expanded", abierto);
+
+        });
+
+        // Busca todos los enlaces dentro del menú.
+
+        menu.querySelectorAll("a").forEach(enlace => {
+
+            // Ejecuta una función cuando se selecciona un enlace.
+
+            enlace.addEventListener("click", () => {
+
+                // Cierra automáticamente el menú.
+
+                menu.classList.remove("activo");
+
+                // Actualiza el estado de accesibilidad.
+
+                menuBtn.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+        // ==========================================
+        // ACTUALIZACIÓN AUTOMÁTICA DEL AÑO
+        // ==========================================
+
+        // Busca el elemento con id anio.
+        // Obtiene el año actual desde el dispositivo.
+        // Inserta el año automáticamente en el pie de página.
+
+        document.getElementById("anio").textContent =
+            new Date().getFullYear();
+
+        // ==========================================
+        // ANIMACIONES AL DESPLAZARSE POR LA PÁGINA
+        // ==========================================
+
+        // Comprueba que el navegador permita observar elementos
+        // y que el usuario no haya desactivado las animaciones.
+
+        if ("IntersectionObserver" in window &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+            // Crea un observador que detecta cuándo
+            // aparecen elementos dentro de la pantalla.
+
+            const observador = new IntersectionObserver(entradas => {
+
+                // Recorre cada elemento observado.
+
+                entradas.forEach(entrada => {
+
+                    // Comprueba si el elemento está visible.
+
+                    if (entrada.isIntersecting) {
+
+                        // Agrega la clase visible para activar
+                        // la animación definida en el CSS.
+
+                        entrada.target.classList.add("visible");
+
+                        // Deja de observar el elemento para que
+                        // la animación se ejecute una sola vez.
+
+                        observador.unobserve(entrada.target);
+
+                    }
+
+                });
+
+            }, {
+
+                // Activa la animación cuando aproximadamente
+                // el 8% del elemento entra en la pantalla.
+
+                threshold: 0.08
+
+            });
+
+            // Selecciona las tarjetas de disciplinas,
+            // cinturones, valores e integrantes del equipo.
+
+            document.querySelectorAll(
+                ".tarjeta, .grado, .valor, .instructor"
+            ).forEach(elemento => {
+
+                // Agrega la clase que prepara la animación.
+
+                elemento.classList.add("revelar");
+
+                // Comienza a observar el elemento.
+
+                observador.observe(elemento);
+
+            });
+
+        }
+
+    </script>
+
+    <!-- Aquí termina JavaScript -->
+
+    <script>
+        // Cambia el nivel visible del escalafón marcial.
+        function mostrarNivelMarcial(nivel, boton) {
+            const bloque = boton.closest('.escalafon-grados');
+            bloque.querySelectorAll('.panel-nivel').forEach(panel => {
+                panel.hidden = panel.id !== 'nivel-' + nivel;
+            });
+            bloque.querySelectorAll('.boton-nivel').forEach(btn => {
+                btn.setAttribute('aria-pressed', String(btn === boton));
+            });
+        }
+    </script>
+
+</body>
+
+<!-- Aquí termina el contenido visible -->
+
+</html>
+
+<!-- FIN DEL DOCUMENTO HTML -->
